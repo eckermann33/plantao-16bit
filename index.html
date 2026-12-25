@@ -296,7 +296,7 @@ function render(){
  P.j.forEach((j,i)=>{$('pt'+i).textContent=j.pts+' pts';$('pt'+i).title=`${j.ok} acertos em ${j.n}`});document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===P.vez));
  $('area').value=P.area;$('dif').innerHTML=DIF.map(([d,k])=>`<button type="button" data-d="${d}" aria-pressed="${P.dif===d}"><i style="background:${k}"></i>${d}</button>`).join('');
  $('fala').textContent=c.queixa;
- $('quem').innerHTML=`<b>${esc(c.nome)}, ${esc(c.idadeTxt||c.idade+' anos')}</b><small>${esc(c.area)}, ${esc(String(c.dif).toLowerCase())}${c.fala_por&&c.fala_por!=='paciente'?`. Quem fala: ${esc(c.fala_por)}`:''}</small>`;
+ $('quem').innerHTML=`<b>${esc(c.nome)}, ${esc(c.idadeTxt||c.idade+' anos')}</b><small>${esc(c.area)}, ${esc(String(c.dif).toLowerCase())}${c.fala_por&&!/paciente|pr[oó]prio/i.test(c.fala_por)?`. Quem fala: ${esc(c.fala_por)}`:''}</small>`;
  const U={PA:'mmHg',FC:'bpm',FR:'irpm',Glicemia:'mg/dL'};
  $('vit').innerHTML=Object.entries(c.vitais).map(([k,v])=>`<div><span>${esc(k)}${U[k]?' '+U[k]:''}</span><b>${esc(String(v).replace(/\s*(mmHg|bpm|irpm|ipm|mrpm|rpm|mg\/dL)\s*$/i,''))}</b></div>`).join('');
  $('tabs').innerHTML=['Conversa','Físico','Exames','Fechar'].map((t,i)=>`<button role="tab" data-t="${i}" aria-selected="${S.tab===i}">${t}</button>`).join('');
