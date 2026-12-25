@@ -199,7 +199,7 @@ let S=novo(obj(CASOS[0])),P={area:'Surpresa',dif:'Médio',vistos:[],j:[{nome:'Jo
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,P}))}catch{}self.claude?.hot?.snapshot?.(()=>({S,P}))};
 const aiP=(async()=>{try{return await self.claude?.use?.('sample')||null}catch{return null}})();
 
-/* Fora do Claude (GitHub Pages) a IA é o Nemotron 3 Ultra da NVIDIA, chamado pelo Worker. A chave nunca passa por aqui */
+/* Fora do Claude (GitHub Pages) a IA é chamada pelo Worker, que escolhe entre modelos grátis. A chave nunca passa por aqui */
 const GH=!self.claude&&!/claude/.test(location.hostname);
 function lerJson(t){t=t.replace(/<think>[\s\S]*?<\/think>/g,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw{code:'json'};try{return JSON.parse(t.slice(a,b+1))}catch{throw{code:'json'}}}
 async function nemo1(texto,pensa,signal){
