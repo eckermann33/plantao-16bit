@@ -380,7 +380,7 @@ function resultado(){
  <div class="row"><button class="go" data-next>Próximo paciente</button></div>`}
 let onMsg=null;
 const msg=(t,b,fn)=>{$('msg').hidden=!t;$('msgt').textContent=t||'';$('msgb').hidden=!b;$('msgb').textContent=b||'';onMsg=fn};
-const erro=e=>GH&&e?.code==='not_granted'?'A IA ainda não foi ligada neste site. As opções prontas funcionam sem ela.':GH&&(e?.code==='sem_chave'||e?.code==='origem')?'O Worker respondeu, mas falta configurar '+(e.code==='origem'?'o endereço do site nele.':'a chave da NVIDIA nele.'):e?.code==='rate_limited'?'Muita pergunta seguida. Espera um pouco e tenta de novo.':e?.code==='not_granted'?'O Claude não foi liberado nesta página, então só rolam as opções prontas.':'Não consegui falar com a IA agora. Tenta de novo.';
+const erro=e=>e?.code==='dia'?'A IA grátis bateu o limite de hoje. Amanhã volta, e as opções prontas seguem funcionando.':GH&&e?.code==='not_granted'?'A IA ainda não foi ligada neste site. As opções prontas funcionam sem ela.':GH&&(e?.code==='sem_chave'||e?.code==='origem')?'O Worker respondeu, mas falta configurar '+(e.code==='origem'?'o endereço do site nele.':'a chave da IA nele.'):e?.code==='rate_limited'?'Muita pergunta seguida. Espera um pouco e tenta de novo.':e?.code==='not_granted'?'O Claude não foi liberado nesta página, então só rolam as opções prontas.':'Não consegui falar com a IA agora. Tenta de novo.';
 
 function usar(i,j){const x=S.c[GR[i]][j];if(!x||S.feito[i].includes(j))return;S.feito[i].push(j);if(!i){bubble(x.p,'eu');bubble(x.r)}comenta(i,x);render()}
 function parecida(i,q){ // plano B sem IA
@@ -466,7 +466,7 @@ Em cada item de perguntas, exame e exames inclua também "c": comentário de at�
   if(gen!==ac)return;clearInterval(tm);gen=null;msg();return entra(c);
  }catch(e){if(gen!==ac)return clearInterval(tm);e0=e}
  clearInterval(tm);gen=null;pronto();
- msg((ia?(GH&&/sem_chave|origem/.test(e0?.code)?erro(e0):e0?.code==='rate_limited'?'Limite de uso batido.':'Não deu pra gerar um caso novo.'):GH?'A IA ainda não foi ligada neste site.':'O Claude não tá disponível aqui.')+' Coloquei um dos casos prontos, que pode ser de outra área.','Fechar',()=>msg())}
+ msg((ia?(GH&&/sem_chave|origem|^dia$/.test(e0?.code)?erro(e0):e0?.code==='rate_limited'?'Limite de uso batido.':'Não deu pra gerar um caso novo.'):GH?'A IA ainda não foi ligada neste site.':'O Claude não tá disponível aqui.')+' Coloquei um dos casos prontos, que pode ser de outra área.','Fechar',()=>msg())}
 
 $('area').innerHTML=AREAS.map(a=>`<option>${a}</option>`).join('');
 $('area').onchange=e=>{P.area=e.target.value;store()};
