@@ -6,9 +6,10 @@ Jogar: https://eckermann33.github.io/plantao-16bit/
 
 ## De onde vem o conteúdo médico
 
-Tudo sai de `fichas.js`: 19 casos fixos, cada um com as fontes citadas. A IA não escreve texto médico. Ela só recebe o que o jogador digitou e devolve o número do item da ficha que corresponde. Se nada corresponde, o jogo diz que não consta.
+- **Banco de casos** (`fichas.js`): sintomas, exames, diagnóstico e explicação vêm de fichas com fontes. A IA faz a fala do paciente ao vivo, sem receber o diagnóstico, e liga a pergunta ao item da ficha.
+- **Caso inédito (IA)**: a ficha inteira é gerada na hora e não é conferida. O jogo avisa.
 
-As fichas foram escritas com ajuda de IA a partir das fontes e **ainda não foram revisadas por um professor**. Para registrar uma revisão, acrescente na ficha `revisado:'Nome, data'`.
+As fichas foram escritas com ajuda de IA e **ainda não foram revisadas por um professor**. Para registrar uma revisão, acrescente na ficha `revisado:'Nome, data'`.
 
 ## IA
 
