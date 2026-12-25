@@ -43,7 +43,7 @@ button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}
 @media(min-width:680px){.falas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .box{background:#fff4e4;color:#1d1238;padding:12px 15px;box-shadow:0 0 0 3px #1d1238,0 0 0 6px var(--c)}
 .box{margin:6px}.box b{font:400 23px/1.1 var(--px);display:block}.box small{display:block;font-size:14px;color:#5d4a80;margin-bottom:4px}
-#fala,#doc{font-weight:500;line-height:1.4}#doc{min-height:2.8em}
+#fala,#doc{font-weight:500;line-height:1.4}#trocar{margin-top:10px;background:#1d1238;color:#fff;font-size:15px}#doc{min-height:2.8em}
 #fx{position:fixed;inset:auto 0 0;background:#fff4e4;color:#1d1238;border-top:4px solid #ffc93c;padding:9px 16px calc(9px + env(safe-area-inset-bottom,0px));font-size:15px;line-height:1.35;z-index:5}#fx b{font:400 19px/1 var(--px);display:block}body{padding-bottom:84px}
 .vit{background:#0b0618;color:#fff}
 .vit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:4px 12px;padding-block:12px}
@@ -62,7 +62,7 @@ button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}
 </header>
 <div id="msg" role="status" hidden><div class="wrap"><span id="msgt"></span><button id="msgb"></button></div></div>
 <section class="scene"><canvas id="cena" role="img" aria-label="Consultório em pixel art: o paciente sentado na maca e o Dr. Benício Rocha, de jaleco, óculos redondos e prancheta"></canvas>
-<div class="wrap falas"><div class="box" style="--c:#4fc3e8"><div id="quem"></div><p id="fala"></p></div><div class="box" style="--c:#ffc93c"><b>Dr. Benício Rocha</b><small>Preceptor do plantão</small><p id="doc" aria-live="polite"></p></div></div></section>
+<div class="wrap falas"><div class="box" style="--c:#4fc3e8"><div id="quem"></div><p id="fala"></p><button type="button" id="trocar">↻ Trocar caso</button></div><div class="box" style="--c:#ffc93c"><b>Dr. Benício Rocha</b><small>Preceptor do plantão</small><p id="doc" aria-live="polite"></p></div></div></section>
 <section class="vit" aria-label="Sinais vitais"><div class="wrap" id="vit"></div></section>
 
 <style>
@@ -444,7 +444,13 @@ Responda só JSON com os campos: nome, idade (inteiro), sexo ("F" ou "M"), fala_
  catch{msg('Não deu pra gerar agora (IA ocupada ou limite do dia). Chama um paciente do banco.','Fechar',()=>msg())}
  gerando=false;$('gerar').disabled=false}
 $('gerar').onclick=inedito;
-$('next').onclick=chamar;$('msgb').onclick=()=>onMsg?.();
+$('next').onclick=chamar;
+/* Trocar caso: se já tem pergunta ou exame no caso aberto, pede um segundo toque pra não perder sem querer */
+let armado=0,desarma;
+const solto=()=>{armado=0;clearTimeout(desarma);$('trocar').textContent='↻ Trocar caso'};
+$('trocar').onclick=()=>{const mexeu=!S.fim&&(S.log.some(m=>m.q==='eu')||S.feito.some(a=>a.length));
+ if(mexeu&&!armado){armado=1;$('trocar').textContent='Toca de novo pra trocar';desarma=setTimeout(solto,4000);return}
+ solto();chamar()};$('msgb').onclick=()=>onMsg?.();
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.v){P.vez=+d.v;render()}else if(d.d){P.dif=d.d;render()}else if(d.t){S.tab=+d.t;aba(S.tab);render()}else if(d.g)usar(+d.g,+d.j);else if('next' in d)chamar()});
 [0,1,2].forEach(i=>$('f'+i).onsubmit=e=>{e.preventDefault();livre(i,$('q'+i).value)});
