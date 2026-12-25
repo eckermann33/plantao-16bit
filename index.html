@@ -348,7 +348,7 @@ function render(){
  $('fala').textContent=c.queixa;
  $('quem').innerHTML=`<b>${esc(c.nome)}, ${esc(c.idade)} anos</b><small>${esc(c.area)}, ${esc(String(c.dif).toLowerCase())}${c.fala_por&&c.fala_por!=='paciente'?`. Quem fala: ${esc(c.fala_por)}`:''}</small>`;
  const U={PA:'mmHg',FC:'bpm',FR:'irpm',Glicemia:'mg/dL'};
- $('vit').innerHTML=Object.entries(c.vitais).map(([k,v])=>`<div><span>${esc(k)}${U[k]?' '+U[k]:''}</span><b>${esc(v)}</b></div>`).join('');
+ $('vit').innerHTML=Object.entries(c.vitais).map(([k,v])=>`<div><span>${esc(k)}${U[k]?' '+U[k]:''}</span><b>${esc(String(v).replace(/\s*(mmHg|bpm|irpm|ipm|mrpm|rpm|mg\/dL)\s*$/i,''))}</b></div>`).join('');
  $('tabs').innerHTML=['Conversa','Físico','Exames','Fechar'].map((t,i)=>`<button role="tab" data-t="${i}" aria-selected="${S.tab===i}">${t}</button>`).join('');
  for(let i=0;i<4;i++)$('p'+i).hidden=S.tab!==i;
  $('log').innerHTML=(S.log.length?'':'<p class="sys">Começa a anamnese: toca numa pergunta ou escreve a sua.</p>')+S.log.map(m=>`<p class="${m.q==='eu'?'eu':m.q==='sys'?'sys':''}">${esc(m.t)}</p>`).join('')+(busy[0]?'<p>…</p>':'');
